@@ -2,6 +2,12 @@ In this lab, we will create BDD scenarios and a JUnit runner to test a simple ca
 
 If you look in the pom.xml, you'll see that we have two test dependencies for Cucumber. One is the core api, and the other is for setting up Cucumber JUnit runners. 
 
-Open the class ``CalaculatorScenarioRunnerTest``. This will be our JUnit runner for Cucumber. First, we need to specify to use Cucumber with the JUnit @RunsWith annotation:
+Open the class ``CalaculatorScenarioRunnerTest``. This will be our JUnit runner for Cucumber. First, we need to specify to use Cucumber with the JUnit @RunsWith annotation on the class:
 
 ``@RunWith(Cucumber.class)``
+
+Now we will provide some Cucumber specific details for the runner with @CucumberOptions on the class.
+
+``@CucumberOptions(features = "src/test/resources/features", glue = "org.example.calculator.cucumber.steps", strict = true)``
+
+You can see here that we are specifying a file location for the feature files, a package location for glue code to reside, and a strict option. The strict option enforces that the cucumber scenario will fail as soon as it comes across a step that is not implemented.
