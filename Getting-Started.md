@@ -7,3 +7,5 @@ It's recommended that you install the Cucumber plugin for Eclipse. While not req
 Clone the lab project to your workspace with the following:
 
 ``git clone https://github.com/smrowley/simple-calculator-cucumber.git``
+
+Please run a ``git pull`` before the start of the lab. 
