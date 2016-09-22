@@ -50,4 +50,4 @@ With the steps we've provided, we know we want an addition calculation to happen
 
 Each Then step will assert that the actual value matches the expected value.
 
-We've completed the first scenario
+We've completed our first scenario!
