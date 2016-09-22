@@ -1,5 +1,7 @@
 The Cucumber Eclipse plugin provides a convenient template for creating feature files. Let's create one under the ``src/main/resources/feature`` feature directory called ``CalculateWithTwoOperands.feature``. You will see that Eclipse automatically populates the contents of the file with a template.
 
+#### Feature File Format
+
 Notice the ``Feature:`` definition line after the comments. Let's change the name to ``Calculate With Two Operands`` Underneath the feature definition, we can put a narrative about our feature. Go ahead and put something like the following:
 
 ```
@@ -17,6 +19,8 @@ AC:
 	- Calculator is instructed which math operation to perform
 	- Calculator doesnt need to handle error conditions
 ```
+
+#### Scenario Format
 
 Now we can write our first scenario. All scenarios follow a simple format:
 
