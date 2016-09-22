@@ -21,6 +21,7 @@ AC:
 Now we can write our first scenario. All scenarios follow a simple format:
 
 ```
+Scenario: something
 Given a is ?
 And b is ?
 When something happens
@@ -30,7 +31,7 @@ And y should be ?
 
 Each scenario can have any number of Givens, Whens, and Thens. You chain them by starting the following steps with ``And``. You can also specify But steps with the Givens that can specify an adverse condition, such as ``But the battery is dead``.
 
-Let's repurpose the first one from the template and name it ``Add two operands``. We'll create two givens for both the operands by replacing the template givens with the following:
+Let's delete the existing scenarios from the template and create a new one named ``Add two operands``. We'll create two givens for both the operands with the following:
 
 ```
 Given the first operand is 5
@@ -38,3 +39,15 @@ And the second operand is 3
 ```
 
 You'll notice that we are specifying specific values. These are the given values that will be used to define how the addition rule works. Take note how the steps are worded. ``Given the first operand _is_ 5`` It's important to follow the standard of _is_ and _are_ when declaring values. In the Then statements, you will use _should be_ when defining the assertions.
+
+Now let's add our When step. This is the step that invokes some action in the application to be tested. In our scenario, we want to test the addition, so we will write a step like the following:
+
+``When I do an addition calculation``
+
+With the steps we've provided, we know we want an addition calculation to happen with the two operands provided. Now we want to assert our result with a simple Then step:
+
+``Then the result should be 8``
+
+Each Then step will assert that the actual value matches the expected value.
+
+We've completed the first scenario
