@@ -1,6 +1,6 @@
-The Cucumber Eclipse plugin provides a convenient template for creating feature files. Let's create one under the ``src/main/resources/feature`` feature directory called ``CalculateTwoOperands.feature``. You will see that Eclipse automatically populates the contents of the file with a template.
+The Cucumber Eclipse plugin provides a convenient template for creating feature files. Let's create one under the ``src/main/resources/feature`` feature directory called ``CalculateWithTwoOperands.feature``. You will see that Eclipse automatically populates the contents of the file with a template.
 
-Notice the ``Feature:`` definition line after the comments. Let's change the name to ``Calculate Two Operands`` Underneath the feature definition, we can put a narrative about our feature. Go ahead and put something like the following:
+Notice the ``Feature:`` definition line after the comments. Let's change the name to ``Calculate With Two Operands`` Underneath the feature definition, we can put a narrative about our feature. Go ahead and put something like the following:
 
 ```
 Narrative: 
