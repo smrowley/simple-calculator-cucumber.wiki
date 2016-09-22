@@ -28,7 +28,7 @@ Then x should be ?
 And y should be ?
 ```
 
-Each scenario can have any number of Givens, Whens, and Thens. You chain them by starting the following steps with ``And``. You can also specify But steps in the givens that can specify an adverse condition, such as ``But the battery is dead``.
+Each scenario can have any number of Givens, Whens, and Thens. You chain them by starting the following steps with ``And``. You can also specify But steps with the Givens that can specify an adverse condition, such as ``But the battery is dead``.
 
 Let's repurpose the first one from the template and name it ``Add two operands``. We'll create two givens for both the operands by replacing the template givens with the following:
 
@@ -37,4 +37,4 @@ Given the first operand is 5
 And the second operand is 3
 ```
 
-You'll notice that we are specifying specific values. These are the given values that will be used to define how the addition rule works.
+You'll notice that we are specifying specific values. These are the given values that will be used to define how the addition rule works. Take note how the steps are worded. ``Given the first operand _is_ 5`` It's important to follow the standard of _is_ and _are_ when declaring values. In the Then statements, you will use _should be_ when defining the assertions.
