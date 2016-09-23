@@ -30,13 +30,25 @@ private Integer result;
 
 Now update the Given step lambdas to set the operand fields accordingly.
 
-eg. ``operand1 = arg1;``
+```
+Given("^the first operand is (\\d+)$", (Integer operand1) -> {
+	this.operand1 = operand1;
+});
+
+Given("^the second operand is (\\d+)$", (Integer operand2) -> {
+	this.operand2 = operand2;
+});
+```
 
 #### Executing Our Process
 
 In our When step, we need to execute our calculator to do the addition of the two operands. Replace the contents of the When lambda with the following:
 
-```result = calculatorHandler.doOperation(operand1, operand2, Operator.ADDITION);```
+```
+When("^I do an addition calculation$", () -> {
+	result = calculatorHandler.doOperation(operand1, operand2, Operator.ADDITION);
+});
+```
 
 You are allowed to have multiple When steps in a scenario in order to execute a sequence of functions.
 
@@ -51,5 +63,7 @@ import static org.junit.Assert.assertEquals;
 Then add the following line to the Then step definition we had generated:
 
 ```
-assertEquals(expectedResult, result);
+Then("^the result should be (\\d+)$", (Integer expectedResult) -> {
+	assertEquals(expectedResult, result);
+});
 ```
