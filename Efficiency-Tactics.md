@@ -25,27 +25,14 @@ Examples:
 
 > Hint: You can format feature files with ``Ctrl+Shift+F`` in Eclipse. This will clean up the indention of steps and properly space data tables for readability. Errors in feature file syntax will prevent proper formatting.
 
-### Transformers
+### Automatic Conversion
 
 There is not much glue code we have to add for this scenario to be ready to run. All we need is to define the When step. We could create a whole new step, or re-purpose our existing when step to be flexible for each math operator.
 
 Let's look at the CucumberSteps class where the When step is defined. We will want to parameterize the operand vernacular so that it can dynamically call the correct operand. Replace the regex with the following for now:
 
-``"^I do a(n addition| subtraction| multiplication| division) calculation$"``
+``"^I do an? (addition|subtraction|multiplication|division) calculation$"``
 
-Now we need to add a parameter to the lambda to accept our group expression from the regex. We could make the type a String, but ideally it would be nice to have it provide an instance of the Operator enum used by the CalculatorHandler. We can do this with a transformer.
+Now we need to add a parameter to the lambda to accept our group expression from the regex. We could make the type a String, but ideally it would be nice to have it provide an instance of the ``Operator`` enum used by the CalculatorHandler.
 
-Create a new class called ``OperatorTransformer`` under the ``org.example.calculator.cucumber.steps`` package for now. We will make the class extend ``cucumber.api.Transformer`` with a generic type of the ``Operator`` enum. Go ahead and implement the abstract method like so:
-
-```
-@Override
-public Operator transform(String operator) {
-	return Operator.getByDesc(operator);
-}
-```
-
-Now go back to the CalculatorSteps When step, and add the following parameter to the lambda:
-
-``@Transform(OperatorTransformer.class) Operator operator``
-
-You'll see that we now have the Operator enum, and are using the ``@Transform`` annotation on the parameter to specify our new ``OperatorTransformer``. Cucumber will scan for this annotation and knows to use the ``OperatorTransformer`` to convert the string group expression to the Operator enum.
+Cucumber will handle this automatically for us by scanning the enum values for a string match. You can look at the source for the converter [here](https://github.com/cucumber/cucumber-jvm/blob/master/core/src/main/java/cucumber/runtime/xstream/ConverterWithEnumFormat.java).
