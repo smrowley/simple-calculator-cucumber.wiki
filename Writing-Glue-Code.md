@@ -80,7 +80,7 @@ Before(() -> {
 });
 ```
 
-Let's also add a test hook for after scenario completion to nullify the test data and prevent data from leaking between scenarios:
+Let's also add a test hook for after scenario completion to nullify the test data and prevent data from leaking to any other scenarios that may be run:
 
 ```
 After(() -> {
