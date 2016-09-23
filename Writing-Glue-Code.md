@@ -16,9 +16,13 @@ Open up the console in Eclipse to get the output from the test failure. You can 
 
 Notice that the first parameter of the step definition is a regular expression. Group expressions are retrieved in sequence through the parameters of the lambda. In our case, we only have one group expression for the operand value, hence one Integer parameter. Typically, cucumber is smart enough to predetermine which datatype you intend to use with your scenarios, but it is up to the developer to ensure that the correct types are used. It is also a good idea to rename the parameters to be more descriptive.
 
-We need a way to keep track of our operand values and result, so let's define them in our step class:
+#### Staging The Test Data
+
+We need a way to keep track of our operand values and result, so let's define them in our step class. We'll also define a member for our CalculatorHandler, which will be invoked.
 
 ```
+private CalculatorHandler calculatorHandler;
+
 private Integer operand1;
 private Integer operand2;
 private Integer result;
@@ -28,4 +32,8 @@ Now update the Given step lambdas to set the operand fields accordingly.
 
 eg. ``operand1 = arg1;``
 
-### 
+#### Executing Our Process
+
+In our When step, we need to execute our calculator to do the addition of the two operands. Replace the contents of the When lambda with the following:
+
+```result = calculatorHandler.doOperation(operand1, operand2, Operator.ADDITION);```
