@@ -1,0 +1,7 @@
+### Exercise
+
+1. Write a scenario outline for the division operation.
+2. Use a data table for the Given operands.
+3. Provide three examples for division with one being a divide by zero example.
+4. Implement the division functionality in the ``CalculatorHandler`` class.
+5. Blacklist only the divide by zero example from the JUnit runner using a ``@notImplemented`` tag.
