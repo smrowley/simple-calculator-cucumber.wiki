@@ -4,3 +4,4 @@
 4. [[Writing Glue Code]]
 5. [[Efficiency Tactics]]
 6. [[Tagging]]
+7. [[Exercise]]
