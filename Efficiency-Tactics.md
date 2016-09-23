@@ -36,3 +36,11 @@ Let's look at the CucumberSteps class where the When step is defined. We will wa
 Now we need to add a parameter to the lambda to accept our group expression from the regex. We could make the type a String, but ideally it would be nice to have it provide an instance of the ``Operator`` enum used by the CalculatorHandler.
 
 Cucumber will handle this automatically for us by scanning the enum values for a string match. You can look at the source for the converter [here](https://github.com/cucumber/cucumber-jvm/blob/master/core/src/main/java/cucumber/runtime/xstream/ConverterWithEnumFormat.java).
+
+the whole When step will look like this:
+
+```
+When("^I do an? (addition|subtraction|multiplication|division) calculation$", (Operator operator) -> {
+	result = calculatorHandler.doOperation(operand1, operand2, operator);
+});
+```
