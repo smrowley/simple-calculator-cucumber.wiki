@@ -67,3 +67,26 @@ Then("^the result should be (\\d+)$", (Integer expectedResult) -> {
 	assertEquals(expectedResult, result);
 });
 ```
+
+Go ahead and run the the runner with JUnit, and you will notice it fails on the When step with a NullPointerException because of calculatorHandler being null.
+
+#### Lifecycle Hooks
+
+We need a way to instantiate the test class before the scenario is executed. We can do this with a test hook for the before stage with the following:
+
+```
+Before(() -> {
+	calculatorHandler = new CalculatorHandler();
+});
+```
+
+Let's also add a test hook for after scenario completion to nullify the test data and prevent data from leaking between scenarios:
+
+```
+After(() -> {
+	calculatorHandler = null;
+	operand1 = null;
+	operand2 = null;
+	result = null;
+});
+```
