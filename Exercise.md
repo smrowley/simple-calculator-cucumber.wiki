@@ -8,3 +8,5 @@
 
 
 Solutions for the entire lab provided on the ``solution`` branch of this repo.
+
+I apologize for any errors in this lab. Feel free to update or let me know of the issues.
