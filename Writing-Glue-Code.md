@@ -37,3 +37,17 @@ eg. ``operand1 = arg1;``
 In our When step, we need to execute our calculator to do the addition of the two operands. Replace the contents of the When lambda with the following:
 
 ```result = calculatorHandler.doOperation(operand1, operand2, Operator.ADDITION);```
+
+You are allowed to have multiple When steps in a scenario in order to execute a sequence of functions.
+
+#### Assertions
+
+Now we have to define the Then step. This is where your assertions go, and they work like a typical JUnit assertion. Since we set the result field from the When step, all we have to do is assert that it equals the value we specify from our scenario. Go ahead and add the following import and statement to the Then step:
+
+```
+import static org.junit.Assert.assertEquals;
+```
+
+```
+assertEquals(expectedResult, result);
+```
