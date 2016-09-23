@@ -31,3 +31,17 @@ Examples:
 Examples:
 ...
 ```
+
+#### JUnit Runner Filtering
+The ``@CucumberOptions`` annotation on JUnit runners has a tags attribute that can be used to filter tags for eligibility. By default a tag is whitelisted, but a preceding tilde makes it blacklisted.
+
+``@CucumberOptions(features = "src/test/resources/features", glue = "org.example.calculator.cucumber.steps", strict = true, tags = {"@tag", "~@skip"})``
+
+#### Before and After Hooks Filtering
+
+You can define before and after scenario hooks that are specific to tags like so:
+```
+After(new String[]{"@someTag", "~@notThisTag"}, () -> {
+	// do cleanup for specific tag
+});
+```
