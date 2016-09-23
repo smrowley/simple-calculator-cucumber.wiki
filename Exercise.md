@@ -5,3 +5,6 @@
 3. Provide three examples for division with one being a divide by zero example.
 4. Implement the division functionality in the ``CalculatorHandler`` class.
 5. Blacklist only the divide by zero example from the JUnit runner using a ``@notImplemented`` tag.
+
+
+Solutions for the entire lab provided on the ``solution`` branch of this repo.
