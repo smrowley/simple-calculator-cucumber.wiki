@@ -6,10 +6,10 @@ Let's go ahead and define a scenario outline for the subtraction functionality b
 
 ```
 Scenario Outline: Subtract two operands
-Given the first operand is <operand1>
-	And the second operand is <operand2>
-When I do a subtraction calculation
-Then the result should be <result>
+	Given the first operand is <operand1>
+		And the second operand is <operand2>
+	When I do a subtraction calculation
+	Then the result should be <result>
 ```
 
 You'll notice that we can parameterize any portion of any step. Now we want to define the values for the parameters. We do this by providing a table of example values immediately after the scenario outline. Gherkin uses the pipe symbol for data tables, and in the Examples table, we create a column header for each parameter in our outline and specify example values. Each row will be treated as a separate scenario when the runner is executed.
@@ -58,4 +58,13 @@ Scenario: Multiply two operands
 		| 3        | 6        |
 	When I do a multiplication calculation
 	Then the result should be 18
+```
+
+Go ahead and execute the JUnit runner and copy the generated step from the console output. By reading the comment, you'll see that cucumber can convert the data table into a multitude of objects for us. The single map will work best for us in this scenario, so let's switch the lambda to use that:
+
+```
+Given("^the operands:$", (Map<String, Integer> operands) -> {
+	this.operand1 = operands.get("operand1");
+	this.operand2 = operands.get("operand2");
+});
 ```
