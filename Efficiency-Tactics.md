@@ -60,11 +60,14 @@ Scenario: Multiply two operands
 	Then the result should be 18
 ```
 
-Go ahead and execute the JUnit runner and copy the generated step from the console output. By reading the comment, you'll see that cucumber can convert the data table into a multitude of objects for us. The single map will work best for us in this scenario, so let's switch the lambda to use that:
+Go ahead and execute the JUnit runner and copy the generated step from the console output. We will need to convert the data table to a List of Map<String, Integer>. The List contains each row, and each Map is a key/value pair of the column name and value for the specified row. We will grab the values from the first row and set them to our operand fields.
 
 ```
-Given("^the operands:$", (Map<String, Integer> operands) -> {
-	this.operand1 = operands.get("operand1");
-	this.operand2 = operands.get("operand2");
+Given("^the operands:$", (DataTable dataTable) -> {
+	List<Map<String, Integer>> rows = dataTable.asMaps(String.class, Integer.class);
+	this.operand1 = rows.get(0).get("operand1");
+	this.operand2 = rows.get(0).get("operand2");
 });
 ```
+
+After doing this, rerun the JUnit runner, and all three scenarios should be passing.
