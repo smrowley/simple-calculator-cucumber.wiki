@@ -23,4 +23,5 @@ Examples:
 ```
 
 
-> Hint: You can format feature files with ``Ctrl+Shift+F`` in Eclipse. This will clean up the indention of steps and properly space data tables for readability.
+> Hint: You can format feature files with ``Ctrl+Shift+F`` in Eclipse. This will clean up the indention of steps and properly space data tables for readability. Errors in feature file syntax will prevent proper formatting.
+
