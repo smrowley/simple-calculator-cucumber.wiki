@@ -42,11 +42,13 @@ You are allowed to have multiple When steps in a scenario in order to execute a 
 
 #### Assertions
 
-Now we have to define the Then step. This is where your assertions go, and they work like a typical JUnit assertion. Since we set the result field from the When step, all we have to do is assert that it equals the value we specify from our scenario. Go ahead and add the following import and statement to the Then step:
+Now we have to define the Then step. This is where your assertions go, and they work like a typical JUnit assertion. Since we set the result field from the When step, all we have to do is assert that it equals the value we specify from our scenario. Go ahead and add the following import for JUnit assertion:
 
 ```
 import static org.junit.Assert.assertEquals;
 ```
+
+Then add the following line to the Then step definition we had generated:
 
 ```
 assertEquals(expectedResult, result);
