@@ -45,3 +45,5 @@ After(new String[]{"@someTag", "~@notThisTag"}, () -> {
 	// do cleanup for specific tag
 });
 ```
+
+> Hint: Tags can be formatted in any way, but remember that they will be case sensitive!
