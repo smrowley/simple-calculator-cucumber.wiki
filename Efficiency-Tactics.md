@@ -44,3 +44,18 @@ When("^I do an? (addition|subtraction|multiplication|division) calculation$", (O
 	result = calculatorHandler.doOperation(operand1, operand2, operator);
 });
 ```
+
+You can now execute the runner and both scenarios should be passing.
+
+#### Data Table Steps
+
+It's possible to use data tables to define scenario steps. This can make it more efficient to organize Givens, Whens, and Thens into logical groups. We will write a multiplication scenario with the operands provided via a data table:
+
+```
+Scenario: Multiply two operands
+	Given the operands:
+		| operand1 | operand2 |
+		| 3        | 6        |
+	When I do a multiplication calculation
+	Then the result should be 18
+```
