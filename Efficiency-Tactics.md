@@ -25,7 +25,7 @@ Examples:
 
 > Hint: You can format feature files with ``Ctrl+Shift+F`` in Eclipse. This will clean up the indention of steps and properly space data tables for readability. Errors in feature file syntax will prevent proper formatting.
 
-### Automatic Conversion
+#### Automatic Conversion
 
 There is not much glue code we have to add for this scenario to be ready to run. All we need is to define the When step. We could create a whole new step, or re-purpose our existing when step to be flexible for each math operator.
 
