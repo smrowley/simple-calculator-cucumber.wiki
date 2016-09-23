@@ -2,5 +2,5 @@
 2. [[JUnit Runner]]
 3. [[Writing Feature Files]]
 4. [[Writing Glue Code]]
-5. [[Efficiency Tricks]]
+5. [[Efficiency Tactics]]
 6. [[Tagging]]
