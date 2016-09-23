@@ -90,3 +90,5 @@ After(() -> {
 	result = null;
 });
 ```
+
+Go ahead and rerun the JUnit runner, and you should see the scenario passing.
